@@ -1,0 +1,64 @@
+{
+  "updates": [
+    {
+      "id": 1767270646494,
+      "image": "https://etimg.etb2bimg.com/photo/112495787.cms",
+      "title": "Chandigarh University",
+      "description": "To all the people of the world.",
+      "badge": "Admission",
+      "category": "admission",
+      "date": "Jan 2, 2026",
+      "link": "#"
+    },
+    {
+      "id": 1767270307062,
+      "image": "https://i.ytimg.com/vi/Hf4kUE8j3Do/maxresdefault.jpg",
+      "title": "SRM COLLEGE ENGINEERING",
+      "description": "dslagh hsdljagskfyagskghakdghakjhaguyaflsjbhflas",
+      "badge": "Engineering",
+      "category": "scholarship",
+      "date": "Jan 1, 2026",
+      "link": "#"
+    },
+    {
+      "id": 1767270220622,
+      "image": "https://media.licdn.com/dms/image/v2/C561BAQGG90LlhsBG_g/company-background_10000/company-background_10000/0/1648894140736/rathinamcollege_cover?e=2147483647&v=beta&t=ya3DsFZTikRhAVPnBZVrs_BlBX5GIRikgKI2by3dIMs",
+      "title": "Rathinam college",
+      "description": "dfasdkljfha sldjbflasjdblfajblja",
+      "badge": "ALU",
+      "category": "campus",
+      "date": "Jan 2, 2026",
+      "link": "#"
+    },
+    {
+      "id": 1,
+      "image": "https://srmistvdp.edu.in/wp-content/uploads/2024/03/srm-kattankulathur.png",
+      "title": "New Scholarship Program",
+      "description": "20% tuition fee waiver for international students",
+      "badge": "Scholarship",
+      "category": "scholarship",
+      "date": "Jan 2, 2026",
+      "link": "#"
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?q=80&w=2076&auto=format&fit=crop",
+      "title": "New Campus Opening",
+      "description": "State-of-the-art facilities now available",
+      "date": "Dec 10, 2024",
+      "badge": "New Campus",
+      "link": "#",
+      "category": "campus"
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=2071&auto=format&fit=crop",
+      "title": "Industry Partnerships",
+      "description": "New internship opportunities available",
+      "date": "Dec 5, 2024",
+      "badge": "Partnership",
+      "link": "#",
+      "category": "partnership"
+    }
+  ]
+}

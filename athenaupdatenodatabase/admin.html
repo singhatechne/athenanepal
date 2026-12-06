@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Manage Updates</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        .preview-img {
+            max-width: 200px;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .update-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        .update-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">Manage Latest Updates</h1>
+                <p class="text-gray-600">Add, edit, or remove updates from the slider</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="saveUpdates()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                    Save Changes
+                </button>
+                <button onclick="window.location.href='index.html'" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                    Back to Website
+                </button>
+            </div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Left Column: Add New Update Form -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-6 pb-3 border-b">Add New Update</h2>
+                
+                <div class="space-y-6">
+                    <!-- Image URL -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Image URL</label>
+                        <input type="url" id="image-url" placeholder="https://example.com/image.jpg" 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        <p class="text-sm text-gray-500 mt-1">Enter the full URL of your image</p>
+                    </div>
+
+                    <!-- Title -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Title</label>
+                        <input type="text" id="title" placeholder="Enter update title" 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Description</label>
+                        <textarea id="description" rows="3" placeholder="Enter update description" 
+                                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"></textarea>
+                    </div>
+
+                    <!-- Badge and Category -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Badge Text</label>
+                            <input type="text" id="badge" placeholder="e.g., Scholarship" 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Category</label>
+                            <select id="category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                                <option value="scholarship">Scholarship</option>
+                                <option value="campus">New Campus</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="admission">Admission</option>
+                                <option value="event">Event</option>
+                                <option value="offer">Special Offer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Date and Link -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Date</label>
+                            <input type="date" id="date" 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Link URL (Optional)</label>
+                            <input type="url" id="link" placeholder="https://example.com/details" 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Preview -->
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Preview</label>
+                        <div id="preview" class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                            <p class="text-gray-500 text-sm">Fill the form to see preview</p>
+                        </div>
+                    </div>
+
+                    <!-- Add Button -->
+                    <button onclick="addUpdate()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition-colors">
+                        Add Update
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Existing Updates -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-6 pb-3 border-b">Existing Updates</h2>
+                
+                <div id="updates-list" class="space-y-4">
+                    <!-- Updates will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="mt-8 p-6 bg-blue-50 rounded-xl border border-blue-200">
+            <h3 class="text-lg font-bold text-blue-800 mb-2">How to Use This Admin Panel</h3>
+            <ol class="list-decimal list-inside text-blue-700 space-y-2">
+                <li>Add new updates using the form on the left</li>
+                <li>Updates will appear in the list on the right</li>
+                <li>Use the "Preview" button to see how it will look</li>
+                <li>Use the "Delete" button to remove updates</li>
+                <li>Click "Save Changes" when you're done</li>
+                <li>Changes will appear on your website immediately</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Modal for Preview -->
+    <div id="preview-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-800">Update Preview</h3>
+                    <button onclick="closePreview()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <div id="preview-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let updates = [];
+        let editId = null;
+
+        // Load existing updates when page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadUpdates();
+            renderUpdatesList();
+            setupFormListeners();
+        });
+
+        // Setup form input listeners for live preview
+        function setupFormListeners() {
+            const formInputs = ['image-url', 'title', 'description', 'badge', 'category', 'date'];
+            formInputs.forEach(id => {
+                document.getElementById(id).addEventListener('input', updatePreview);
+            });
+        }
+
+        // Update the small preview
+        function updatePreview() {
+            const image = document.getElementById('image-url').value;
+            const title = document.getElementById('title').value;
+            const badge = document.getElementById('badge').value;
+            
+            if (image || title || badge) {
+                let previewHTML = '';
+                if (image) {
+                    previewHTML += `<img src="${image}" alt="Preview" class="preview-img mb-2" onerror="this.src='https://placehold.co/300x200/1a1a1a/ffffff/png?text=Image+Error'">`;
+                }
+                if (badge) {
+                    previewHTML += `<div class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mb-2">${badge}</div>`;
+                }
+                if (title) {
+                    previewHTML += `<p class="font-medium text-gray-800">${title}</p>`;
+                }
+                document.getElementById('preview').innerHTML = previewHTML;
+            }
+        }
+
+        // Load updates from JSON file
+        async function loadUpdates() {
+            try {
+                const response = await fetch('updates.json');
+                const data = await response.json();
+                updates = data.updates || [];
+            } catch (error) {
+                console.log('Starting with empty updates');
+                updates = [];
+            }
+        }
+
+        // Add new update
+        function addUpdate() {
+            const image = document.getElementById('image-url').value.trim();
+            const title = document.getElementById('title').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const badge = document.getElementById('badge').value.trim();
+            const category = document.getElementById('category').value;
+            const date = document.getElementById('date').value;
+            const link = document.getElementById('link').value.trim();
+
+            // Validation
+            if (!image || !title || !description || !badge || !date) {
+                alert('Please fill all required fields');
+                return;
+            }
+
+            const newUpdate = {
+                id: editId || Date.now(), // Use existing ID if editing, else new ID
+                image,
+                title,
+                description,
+                badge,
+                category,
+                date: formatDate(date),
+                link: link || '#'
+            };
+
+            if (editId) {
+                // Update existing
+                const index = updates.findIndex(u => u.id == editId);
+                if (index !== -1) {
+                    updates[index] = newUpdate;
+                }
+                editId = null;
+            } else {
+                // Add new
+                updates.unshift(newUpdate); // Add to beginning
+            }
+
+            // Clear form
+            clearForm();
+            renderUpdatesList();
+            showSuccessMessage(editId ? 'Update updated!' : 'Update added!');
+        }
+
+        // Render updates list
+        function renderUpdatesList() {
+            const container = document.getElementById('updates-list');
+            
+            if (updates.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <svg class="w-12 h-12 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <p>No updates yet. Add your first update!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = updates.map(update => `
+                <div class="update-card p-4 rounded-lg">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0">
+                            <img src="${update.image}" alt="${update.title}" 
+                                 class="w-20 h-16 object-cover rounded"
+                                 onerror="this.src='https://placehold.co/80x64/1a1a1a/ffffff/png?text=Image+Error'">
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mb-1">${update.badge}</div>
+                                    <h4 class="font-medium text-gray-800">${update.title}</h4>
+                                    <p class="text-sm text-gray-600 truncate">${update.description}</p>
+                                    <p class="text-xs text-gray-500 mt-1">${update.date}</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="previewUpdate(${update.id})" 
+                                            class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                        Preview
+                                    </button>
+                                    <button onclick="editUpdate(${update.id})" 
+                                            class="text-green-600 hover:text-green-800 text-sm font-medium">
+                                        Edit
+                                    </button>
+                                    <button onclick="deleteUpdate(${update.id})" 
+                                            class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Edit update
+        function editUpdate(id) {
+            const update = updates.find(u => u.id == id);
+            if (!update) return;
+
+            editId = id;
+            document.getElementById('image-url').value = update.image;
+            document.getElementById('title').value = update.title;
+            document.getElementById('description').value = update.description;
+            document.getElementById('badge').value = update.badge;
+            document.getElementById('category').value = update.category;
+            document.getElementById('date').value = update.date;
+            document.getElementById('link').value = update.link;
+            
+            updatePreview();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Delete update
+        function deleteUpdate(id) {
+            if (confirm('Are you sure you want to delete this update?')) {
+                updates = updates.filter(u => u.id != id);
+                renderUpdatesList();
+                showSuccessMessage('Update deleted!');
+            }
+        }
+
+        // Preview update in modal
+        function previewUpdate(id) {
+            const update = updates.find(u => u.id == id);
+            if (!update) return;
+
+            const previewContent = `
+                <div class="bg-white rounded-lg overflow-hidden shadow">
+                    <div class="relative">
+                        <img src="${update.image}" alt="${update.title}" 
+                             class="w-full h-64 object-cover"
+                             onerror="this.src='https://placehold.co/600x400/1a1a1a/ffffff/png?text=Image+Error'">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded text-sm font-bold">
+                            ${update.badge}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">${update.title}</h3>
+                        <p class="text-gray-600 mb-4">${update.description}</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>${update.date}</span>
+                            <a href="${update.link}" target="_blank" class="text-blue-600 hover:underline font-medium">
+                                Learn More →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('preview-content').innerHTML = previewContent;
+            document.getElementById('preview-modal').classList.remove('hidden');
+        }
+
+        // Close preview modal
+        function closePreview() {
+            document.getElementById('preview-modal').classList.add('hidden');
+        }
+
+        // Save updates to JSON file (using a simple method)
+        async function saveUpdates() {
+            try {
+                // Create a download link
+                const data = { updates };
+                const json = JSON.stringify(data, null, 2);
+                const blob = new Blob([json], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                
+                // Create download link
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'updates.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showSuccessMessage('Updates saved! Download the JSON file and replace your existing updates.json');
+            } catch (error) {
+                alert('Error saving updates: ' + error.message);
+            }
+        }
+
+        // Helper function to format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        // Clear form
+        function clearForm() {
+            document.getElementById('image-url').value = '';
+            document.getElementById('title').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('badge').value = '';
+            document.getElementById('category').value = 'scholarship';
+            document.getElementById('date').value = '';
+            document.getElementById('link').value = '';
+            document.getElementById('preview').innerHTML = '<p class="text-gray-500 text-sm">Fill the form to see preview</p>';
+        }
+
+        // Show success message
+        function showSuccessMessage(message) {
+            // Create toast notification
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slide-in';
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    ${message}
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('animate-slide-out');
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            .animate-slide-in { animation: slideIn 0.3s ease forwards; }
+            .animate-slide-out { animation: slideOut 0.3s ease forwards; }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
